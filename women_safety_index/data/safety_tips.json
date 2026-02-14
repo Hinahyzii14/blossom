@@ -1,0 +1,100 @@
+{
+    "India": {
+        "emergency": "112",
+        "common_risks": [
+            "Street harassment in crowded areas",
+            "Unsafe public transport at late hours",
+            "Scams targeting tourists"
+        ],
+        "tips": [
+            "Avoid isolated areas after dark.",
+            "Use trusted transportation services like Uber or Ola.",
+            "Dress modestly to respect local culture and avoid unwanted attention.",
+            "Share live location with trusted contacts."
+        ]
+    },
+    "United Kingdom": {
+        "emergency": "999 or 112",
+        "common_risks": [
+            "Pickpocketing in tourist hotspots",
+            "Drink spiking in bars/clubs"
+        ],
+        "tips": [
+            "Stay aware of your surroundings in London Underground.",
+            "Use licensed black cabs or reputable ride-sharing apps.",
+            "Check venue reviews before visiting nightlife spots."
+        ]
+    },
+    "United States": {
+        "emergency": "911",
+        "common_risks": [
+            "Crime in specific urban neighborhoods",
+            "Gun violence in rare but unpredictable instances"
+        ],
+        "tips": [
+            "Research neighborhoods before booking accommodation.",
+            "Avoid walking alone in poorly lit areas at night.",
+            "Keep emergency contacts handy."
+        ]
+    },
+    "Japan": {
+        "emergency": "110 (Police), 119 (Fire/Ambulance)",
+        "common_risks": [
+            "Chikan (groping) on crowded trains",
+            "Bar scouting scams in nightlife districts"
+        ],
+        "tips": [
+            "Use 'Women Only' cars on trains during rush hour.",
+            "Avoid following touts into bars in districts like Kabukicho.",
+            "Japan is generally very safe, but maintain standard precautions."
+        ]
+    },
+    "Brazil": {
+        "emergency": "190 (Police)",
+        "common_risks": [
+            "Robbery and snatching",
+            "Credit card cloning"
+        ],
+        "tips": [
+            "Do not display expensive jewelry or phones in public.",
+            "Use ATMs inside banks or shopping malls, not on the street.",
+            "Stick to tourist-friendly zones and avoid favelas unless on a guided tour."
+        ]
+    },
+    "Egypt": {
+        "emergency": "122 (Police)",
+        "common_risks": [
+            "Persistent touting and harassment",
+            "Scams at tourist sites"
+        ],
+        "tips": [
+            "Dress conservatively covering shoulders and knees.",
+            "Use reputable tour guides and transportation.",
+            "Be firm and polite when saying 'No' to vendors."
+        ]
+    },
+    "France": {
+        "emergency": "112",
+        "common_risks": [
+            "Pickpocketing near Eiffel Tower and Louvre",
+            "Scams (petition scam, bracelet scam)"
+        ],
+        "tips": [
+            "Keep belongings secure in crowded metro lines.",
+            "Ignore people approaching you with petitions or clipboards.",
+            "Learn basic French phrases for help."
+        ]
+    },
+    "Australia": {
+        "emergency": "000",
+        "common_risks": [
+            "Sun exposure/dehydration",
+            "Wildlife hazards (in remote areas)"
+        ],
+        "tips": [
+            "Wear high SPF sunscreen and stay hydrated.",
+            "Swim between the flags at beaches.",
+            "Australia is very safe, but exercise caution in nightlife areas."
+        ]
+    }
+}

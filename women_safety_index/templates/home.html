@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Travel Safety Index - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #3498db;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav class="main-nav">
+            <div class="container">
+                <a href="{{ url_for('home') }}" class="logo">WTSI</a>
+                <div class="nav-links">
+                    <a href="{{ url_for('home') }}" class="active">Home</a>
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('compare') }}">Compare</a>
+                    <a href="{{ url_for('seasonal') }}">Seasonal</a>
+                    <a href="{{ url_for('tourist_places') }}">Tourist Places</a>
+                    <a href="{{ url_for('tips') }}">Safety Tips</a>
+                </div>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <h1>Women Travel Safety Index</h1>
+            <p>Your guide to safer travel destinations. Explore rankings, safety scores, and insights.</p>
+            <a href="{{ url_for('dashboard') }}" class="btn">View Dashboard</a>
+        </header>
+    </div>
+</body>
+
+</html>

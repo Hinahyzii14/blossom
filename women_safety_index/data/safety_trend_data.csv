@@ -1,0 +1,61 @@
+Country,Year,Crime_Index
+Switzerland,2023,16
+Switzerland,2024,15
+Singapore,2023,12
+Singapore,2024,10
+Norway,2023,13
+Norway,2024,12
+Iceland,2023,9
+Iceland,2024,8
+Finland,2023,15
+Finland,2024,14
+Spain,2023,24
+Spain,2024,25
+Japan,2023,21
+Japan,2024,20
+Canada,2023,20
+Canada,2024,22
+Denmark,2023,17
+Denmark,2024,16
+Netherlands,2023,25
+Netherlands,2024,24
+Australia,2023,26
+Australia,2024,28
+Germany,2023,29
+Germany,2024,30
+New Zealand,2023,27
+New Zealand,2024,26
+Sweden,2023,28
+Sweden,2024,29
+United Kingdom,2023,42
+United Kingdom,2024,45
+United States,2023,48
+United States,2024,50
+France,2023,53
+France,2024,55
+Italy,2023,49
+Italy,2024,48
+India,2023,55
+India,2024,58
+Brazil,2023,65
+Brazil,2024,65
+South Africa,2023,78
+South Africa,2024,80
+Mexico,2023,68
+Mexico,2024,70
+Russia,2023,50
+Russia,2024,52
+Turkey,2023,60
+Turkey,2024,58
+Argentina,2023,58
+Argentina,2024,60
+Egypt,2023,75
+Egypt,2024,80
+Colombia,2023,70
+Colombia,2024,68
+Iran,2023,62
+Iran,2024,65
+Pakistan,2023,70
+Pakistan,2024,72
+Afghanistan,2023,88
+Afghanistan,2024,90

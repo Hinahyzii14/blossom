@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Tips - Women Travel Safety Index</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .tips-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tips-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tips-header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .tips-body {
+            padding: 2rem;
+        }
+
+        .tips-section {
+            margin-bottom: 2rem;
+        }
+
+        .tips-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .tips-section h3 {
+            color: #34495e;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .emergency-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e74c3c;
+            background: #fdf0ed;
+            padding: 1rem;
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px solid #fab1a0;
+        }
+
+        .risk-list,
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .risk-list li,
+        .tips-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f1f2f6;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .risk-list li::before {
+            content: "⚠️";
+        }
+
+        .tips-list li::before {
+            content: "✅";
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1>Travel Safety Guide</h1>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('compare') }}">Compare</a>
+                <a href="{{ url_for('seasonal') }}">Seasonal</a>
+                <a href="{{ url_for('tourist_places') }}">Tourist Places</a>
+                <a href="{{ url_for('tips') }}" class="active">Safety Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+
+        <section class="comparison-form-section">
+            <h2 style="margin-bottom: 1.5rem; color: #2c3e50; text-align: center;">Find Safety Info for Your Destination
+            </h2>
+            <form method="POST" class="compare-form" style="max-width: 500px; margin: 0 auto;">
+                <div class="form-group">
+                    <select name="country" id="country" required>
+                        <option value="" disabled selected>Select a country...</option>
+                        {% for c in countries %}
+                        <option value="{{ c }}" {% if selected_country==c %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn-compare" style="margin-top: 1rem; width: 100%;">Get Safety
+                    Tips</button>
+            </form>
+        </section>
+
+        {% if selected_country and tips %}
+        <div class="tips-container">
+            <div class="tips-card">
+                <div class="tips-header">
+                    <h2>Safety Guide: {{ selected_country }}</h2>
+                </div>
+
+                <div class="tips-body">
+                    <div class="tips-section">
+                        <h3>🚨 Emergency Contacts</h3>
+                        <div style="text-align: center;">
+                            <div class="emergency-number">{{ tips.emergency }}</div>
+                            <p style="margin-top: 0.5rem; color: #7f8c8d; font-size: 0.9rem;">Police / Ambulance / Fire
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tips-section">
+                        <h3>⚠️ Common Risks</h3>
+                        <ul class="risk-list">
+                            {% for risk in tips.common_risks %}
+                            <li>{{ risk }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="tips-section">
+                        <h3>💡 Travel Safety Tips</h3>
+                        <ul class="tips-list">
+                            {% for tip in tips.tips %}
+                            <li>{{ tip }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Women Travel Safety Index Project</p>
+    </footer>
+
+</body>
+
+</html>

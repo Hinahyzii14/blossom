@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Places Safety - Women Travel Safety Index</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Step 1: Country Selection */
+        .selection-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid #eaeaea;
+        }
+
+        .selection-form {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        select {
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 250px;
+        }
+
+        button.btn-primary {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button.btn-primary:hover {
+            background: #34495e;
+        }
+
+        /* Step 2: Places Grid */
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .place-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .place-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border-color: #2c3e50;
+        }
+
+        .place-card h3 {
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+        }
+
+        .place-card .score-preview {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Step 3: Place Details */
+        .details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+        }
+
+        .big-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 1rem 0;
+        }
+
+        .risk-label {
+            font-size: 1.25rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: #f8f9fa;
+            display: inline-block;
+        }
+
+        .metrics-table {
+            width: 100%;
+            margin-top: 1.5rem;
+            border-collapse: collapse;
+        }
+
+        .metrics-table th,
+        .metrics-table td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #7f8c8d;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .details-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">WomenTravelSafety</span>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('compare') }}">Compare</a>
+                <a href="{{ url_for('seasonal') }}">Seasonal</a>
+                <a href="{{ url_for('tourist_places') }}" class="active">Tourist Places</a>
+                <a href="{{ url_for('tips') }}">Safety Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <h1>Tourist Places Safety Analysis</h1>
+
+        <!-- STEP 1: Country Selection -->
+        <div class="selection-panel">
+            <h2>Step 1: Select a Country</h2>
+            <form action="{{ url_for('tourist_places') }}" method="get" class="selection-form">
+                <select name="country" required>
+                    <option value="" disabled selected>-- Choose a Country --</option>
+                    {% for country in all_countries %}
+                    <option value="{{ country }}" {% if selected_country==country %}selected{% endif %}>{{ country }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-primary">View Places</button>
+            </form>
+        </div>
+
+        <!-- STEP 2: Place Selection -->
+        {% if selected_country and not place_data %}
+        <div class="step-container">
+            <a href="{{ url_for('tourist_places') }}" class="back-btn">← Back to Country Selection</a>
+            <h2>Step 2: Popular Places in {{ selected_country }}</h2>
+            <p>Select a destination to view detailed safety analytics.</p>
+
+            {% if places_for_country %}
+            <div class="places-grid">
+                {% for place in places_for_country %}
+                <a href="{{ url_for('tourist_places', country=selected_country, place=place.Place) }}"
+                    class="place-card">
+                    <h3>{{ place.Place }}</h3>
+                    <div class="score-preview">
+                        <span>Score: <strong>{{ place.Place_Safety_Score }}</strong></span>
+                        <span>{{ place.Risk_Level_Label | safe }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: #7f8c8d;">No popular places found for this country in our database.</p>
+            {% endif %}
+
+            <!-- Comparison Chart for All Places in Country -->
+            {% if chart_labels %}
+            <div class="chart-container" style="margin-top: 2rem;">
+                <h3>Safety Comparison: {{ selected_country }} Destinations</h3>
+                <canvas id="placeSafetyChart"></canvas>
+                <script>
+                    const placeCtx = document.getElementById('placeSafetyChart').getContext('2d');
+                    new Chart(placeCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: {{ chart_labels | tojson | safe }},
+                        datasets: [{
+                            label: 'Women Safety Score',
+                            data: {{ chart_scores | tojson | safe }},
+                        backgroundColor: 'rgba(52, 152, 219, 0.6)',
+                        borderWidth: 1
+                            }]
+                        },
+                        options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                title: {
+                                    display: true,
+                                    text: 'Safety Score (Higher is Safer)'
+                                }
+                            }
+                        }
+                    }
+                    });
+                </script>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- STEP 3: Place Details -->
+        {% if place_data %}
+        <div class="step-container">
+            <a href="{{ url_for('tourist_places', country=selected_country) }}" class="back-btn">← Back to {{
+                selected_country }} Places</a>
+            <h2>Safety Analysis: {{ place_data.place }}</h2>
+
+            <div class="details-container">
+                <!-- Left: Simple Safety Table -->
+                <div class="summary-card">
+                    <h3>Safety Overview</h3>
+                    <table class="metrics-table" style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <th style="padding: 10px; text-align: left; color: #2c3e50;">Tourist Place</th>
+                            <td style="padding: 10px; font-weight: 600;">{{ place_data.place }}</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <th style="padding: 10px; text-align: left; color: #2c3e50;">Crime Index</th>
+                            <td style="padding: 10px;">{{ place_data.crime }}</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <th style="padding: 10px; text-align: left; color: #2c3e50;">Women Safety Score</th>
+                            <td style="padding: 10px; font-weight: 700; color: #2c3e50; font-size: 1.1em;">{{
+                                place_data.safety }}</td>
+                        </tr>
+                        <tr>
+                            <th style="padding: 10px; text-align: left; color: #2c3e50;">Risk Level</th>
+                            <td style="padding: 10px;">{{ place_data.risk | safe }}</td>
+                        </tr>
+                    </table>
+
+                    {% if place_data.recommendations %}
+                    <div
+                        style="margin-top: 1.5rem; background: #f8f9fa; padding: 1rem; border-radius: 8px; border-left: 4px solid #2c3e50;">
+                        <h4 style="margin-top: 0; color: #2c3e50; font-size: 1rem;">📋 Recommended Actions:</h4>
+                        <ul style="margin: 0.5rem 0 0 0; padding-left: 1.2rem; color: #34495e;">
+                            {% for action in place_data.recommendations %}
+                            <li style="margin-bottom: 0.3rem;">{{ action }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Right: Chart -->
+                <div class="chart-container">
+                    <h3>Risk Breakdown</h3>
+                    <canvas id="riskChart"></canvas>
+                </div>
+            </div>
+
+            <script>
+                const ctx = document.getElementById('riskChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Harassment', 'Assault', 'Night Safety'],
+                        datasets: [{
+                            label: 'Risk Level (Lower is Safer)',
+                            data: [
+                                {{ place_data.Harassment_Index }},
+                        {{ place_data.Assault_Index }}, 
+                                {{ place_data.Night_Safety }}
+                            ],
+                    backgroundColor: [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)'
+                ],
+                    borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)'
+                ],
+                    borderWidth: 1
+                        }]
+                    },
+                    options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Risk Index (0-100)'
+                            }
+                        }
+                    },
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+                });
+            </script>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Women Travel Safety Index Project</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+Country,Month,Crime_Index
+India,January,45
+India,February,46
+India,March,48
+India,April,50
+India,May,55
+India,June,60
+India,July,65
+India,August,62
+India,September,58
+India,October,55
+India,November,50
+India,December,48
+United States,January,40
+United States,February,38
+United States,March,42
+United States,April,45
+United States,May,50
+United States,June,55
+United States,July,60
+United States,August,58
+United States,September,52
+United States,October,48
+United States,November,45
+United States,December,42
+United Kingdom,January,35
+United Kingdom,February,34
+United Kingdom,March,36
+United Kingdom,April,38
+United Kingdom,May,40
+United Kingdom,June,45
+United Kingdom,July,50
+United Kingdom,August,48
+United Kingdom,September,42
+United Kingdom,October,40
+United Kingdom,November,38
+United Kingdom,December,36
+Australia,January,30
+Australia,February,28
+Australia,March,32
+Australia,April,35
+Australia,May,38
+Australia,June,40
+Australia,July,42
+Australia,August,40
+Australia,September,36
+Australia,October,34
+Australia,November,32
+Australia,December,30
+Canada,January,20
+Canada,February,18
+Canada,March,22
+Canada,April,25
+Canada,May,28
+Canada,June,30
+Canada,July,35
+Canada,August,32
+Canada,September,26
+Canada,October,24
+Canada,November,22
+Canada,December,20
+Japan,January,10
+Japan,February,9
+Japan,March,12
+Japan,April,15
+Japan,May,18
+Japan,June,20
+Japan,July,22
+Japan,August,20
+Japan,September,16
+Japan,October,14
+Japan,November,12
+Japan,December,10
+Brazil,January,60
+Brazil,February,65
+Brazil,March,68
+Brazil,April,70
+Brazil,May,72
+Brazil,June,75
+Brazil,July,78
+Brazil,August,75
+Brazil,September,70
+Brazil,October,68
+Brazil,November,65
+Brazil,December,62
+France,January,45
+France,February,42
+France,March,48
+France,April,52
+France,May,55
+France,June,60
+France,July,65
+France,August,62
+France,September,58
+France,October,52
+France,November,48
+France,December,46
+Germany,January,35
+Germany,February,32
+Germany,March,36
+Germany,April,38
+Germany,May,42
+Germany,June,45
+Germany,July,50
+Germany,August,48
+Germany,September,42
+Germany,October,38
+Germany,November,36
+Germany,December,34
+South Africa,January,75
+South Africa,February,78
+South Africa,March,80
+South Africa,April,82
+South Africa,May,85
+South Africa,June,88
+South Africa,July,90
+South Africa,August,88
+South Africa,September,85
+South Africa,October,82
+South Africa,November,80
+South Africa,December,78

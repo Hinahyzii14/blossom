@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasonal Safety Analysis - Women Travel Safety Index</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1>Seasonal Safety Analysis</h1>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('compare') }}">Compare</a>
+                <a href="{{ url_for('seasonal') }}">Seasonal</a>
+                <a href="{{ url_for('tourist_places') }}">Tourist Places</a>
+                <a href="{{ url_for('tips') }}">Safety Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+
+        <section class="comparison-form-section">
+            <h2 style="margin-bottom: 1.5rem; color: #2c3e50;">Select a Country to Analyze</h2>
+            <form method="POST" class="compare-form">
+                <div class="form-group">
+                    <select name="country" id="country" required>
+                        <option value="" disabled selected>Choose a country...</option>
+                        {% for c in countries %}
+                        <option value="{{ c }}" {% if selected_country==c %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn-compare" style="margin-top: 0;">Analyze Seasonality</button>
+            </form>
+        </section>
+
+        {% if selected_country and seasonal_data %}
+        <div class="stats-grid">
+            <div class="stats-card safe-card">
+                <h2>✅ Best Time to Visit</h2>
+                <div style="text-align: center; padding: 1rem;">
+                    <h3 style="font-size: 2rem; color: #155724; margin-bottom: 0.5rem;">{{ analysis.safest_month }}</h3>
+                    <p>Lowest Crime Index: <strong>{{ analysis.safest_score }}</strong></p>
+                </div>
+            </div>
+
+            <div class="stats-card unsafe-card">
+                <h2>⚠️ High-Risk Season</h2>
+                <div style="text-align: center; padding: 1rem;">
+                    <h3 style="font-size: 2rem; color: #721c24; margin-bottom: 0.5rem;">{{ analysis.riskiest_month }}
+                    </h3>
+                    <p>Highest Crime Index: <strong>{{ analysis.riskiest_score }}</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <section class="chart-card"
+            style="background: #fff; padding: 2rem; border-radius: 8px; border: 1px solid #eaeaea; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">Monthly Crime Index Trend: {{ selected_country }}
+            </h2>
+            <div style="height: 400px; position: relative;">
+                <canvas id="seasonalChart"></canvas>
+            </div>
+        </section>
+
+        <script>
+            const ctx = document.getElementById('seasonalChart').getContext('2d');
+            const data = {{ seasonal_data | tojson | safe }};
+
+            const safest = {{ analysis.safest_score }};
+            const riskiest = {{ analysis.riskiest_score }};
+
+            // Generate colors: Highlight min (Green) and max (Red)
+            const bgColors = data.crime_index.map(val => {
+                if (val === safest) return 'rgba(46, 204, 113, 0.8)'; // Green
+                if (val === riskiest) return 'rgba(231, 76, 60, 0.8)'; // Red
+                return 'rgba(52, 152, 219, 0.5)'; // Blue default
+            });
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.months,
+                    datasets: [{
+                        label: 'Crime Index',
+                        data: data.crime_index,
+                        backgroundColor: bgColors,
+                        borderWidth: 0,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Crime Index' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        </script>
+        {% endif %}
+
+        {% if selected_country and not seasonal_data %}
+        <div class="alert alert-warning"
+            style="text-align: center; padding: 2rem; background: #fff3cd; color: #856404; border-radius: 8px;">
+            No seasonal data available for <strong>{{ selected_country }}</strong>.
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Women Travel Safety Index Project</p>
+    </footer>
+
+</body>
+
+</html>

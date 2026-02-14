@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Travel Safety Index</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Women Travel Safety Index <small style="font-size:0.5em;color:#aaa;">(v4)</small></h1>
+        <p>Data-driven insights for safer travel</p>
+        <nav class="nav-links">
+            <a href="{{ url_for('home') }}" class="active">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('compare') }}">Compare</a>
+            <a href="{{ url_for('seasonal') }}">Seasonal</a>
+            <a href="{{ url_for('tourist_places') }}">Tourist Places</a>
+            <a href="{{ url_for('tips') }}">Safety Tips</a>
+        </nav>
+    </div>
+
+    <div class="container main-content">
+
+        <!-- Country Selection and Detailed Analysis -->
+        <div class="dashboard-controls"
+            style="margin-bottom: 2rem; background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <form method="POST" action="{{ url_for('dashboard') }}"
+                style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <label for="country-select" style="font-weight: 500; color: #34495e;">Select Country for Detailed
+                    Analysis:</label>
+                <select name="country" id="country-select" required
+                    style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ddd; flex: 1; min-width: 200px; max-width: 300px;">
+                    <option value="" disabled selected>Choose a country...</option>
+                    {% for c in all_countries|sort(attribute='Country') %}
+                    <option value="{{ c.Country }}" {% if country_data and country_data.Country==c.Country %}selected{%
+                        endif %}>{{ c.Country }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn"
+                    style="background: #3498db; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 4px; cursor: pointer; transition: background 0.2s;">Analyze</button>
+            </form>
+        </div>
+
+        {% if country_data %}
+        <div class="country-analysis-result"
+            style="margin-bottom: 2rem; background: #f8f9fa; border-left: 5px solid #3498db; padding: 1.5rem; border-radius: 4px;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <h2 style="margin: 0; color: #2c3e50;">{{ country_data.Country }} <span
+                        style="font-size: 0.6em; color: #7f8c8d; font-weight: normal;">(Safety Analysis)</span></h2>
+                <span class="score-badge"
+                    style="font-size: 1.2rem; background: #fff; padding: 0.5rem 1rem; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); color: #2c3e50;">
+                    Score: <strong>{{ country_data.Safety_Score }}</strong>
+                </span>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div class="metric-box"
+                    style="background: white; padding: 1rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                    <span style="display: block; font-size: 0.85rem; color: #7f8c8d; margin-bottom: 0.25rem;">Risk
+                        Level</span>
+                    <strong style="font-size: 1.1rem; color: #2c3e50;">{{ country_data.Risk_Level }}</strong>
+                </div>
+                <div class="metric-box"
+                    style="background: white; padding: 1rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                    <span style="display: block; font-size: 0.85rem; color: #7f8c8d; margin-bottom: 0.25rem;">Harassment
+                        Index</span>
+                    <strong style="font-size: 1.1rem; color: #e74c3c;">{{ country_data.Harassment }}</strong>
+                </div>
+                <div class="metric-box"
+                    style="background: white; padding: 1rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                    <span style="display: block; font-size: 0.85rem; color: #7f8c8d; margin-bottom: 0.25rem;">Assault
+                        Index</span>
+                    <strong style="font-size: 1.1rem; color: #c0392b;">{{ country_data.Assault }}</strong>
+                </div>
+                <div class="metric-box"
+                    style="background: white; padding: 1rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                    <span style="display: block; font-size: 0.85rem; color: #7f8c8d; margin-bottom: 0.25rem;">Night
+                        Safety</span>
+                    <strong style="font-size: 1.1rem; color: #f39c12;">{{ country_data.Night_Safety }}</strong>
+                </div>
+            </div>
+
+            {% if checklist %}
+            <section class="checklist-section {{ country_data.Risk_Level | lower | replace(' ', '-') }}">
+                <h3>Recommended Travel Precautions</h3>
+                <ul>
+                    {% for item in checklist %}
+                    <li>
+                        <span class="checklist-item">{{ item }}</span>
+                        <span class="tooltip-icon" title="Detailed info about '{{ item }}'">ℹ️</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+        </div>
+        {% endif %}
+        <div class="stats-grid">
+
+            <!-- Safest Countries -->
+            <section class="stats-card safe-card">
+                <h2>Top 10 Safest Countries</h2>
+                <ul class="country-list">
+                    {% for country in top_safe %}
+                    <li class="list-item">
+                        <span class="rank">{{ loop.index }}.</span>
+                        <span class="country-name">{{ country['Country'] }}</span>
+                        <span class="score-badge safe" title="{{ country.Trend.label }}">
+                            {{ country.Trend.icon | safe }} {{ country['Safety Score'] }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <!-- Most Unsafe Countries -->
+            <section class="stats-card unsafe-card">
+                <h2>Top 10 High Risk Countries</h2>
+                <ul class="country-list">
+                    {% for country in top_unsafe %}
+                    <li class="list-item">
+                        <span class="rank">{{ loop.index }}.</span>
+                        <span class="country-name">{{ country['Country'] }}</span>
+                        <span class="score-badge unsafe" title="{{ country.Trend.label }}">
+                            {{ country.Trend.icon | safe }} {{ country['Safety Score'] }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-grid" style="display: flex; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap;">
+            <section class="chart-card"
+                style="flex: 1; min-width: 300px; background: #fff; padding: 1.5rem; border-radius: 8px; border: 1px solid #eaeaea; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: #2c3e50;">Safest Countries (Score)</h2>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="chartSafe"></canvas>
+                </div>
+            </section>
+
+            <section class="chart-card"
+                style="flex: 1; min-width: 300px; background: #fff; padding: 1.5rem; border-radius: 8px; border: 1px solid #eaeaea; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: #c0392b;">Highest Crime Countries</h2>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="chartUnsafe"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <!-- Main Data Table -->
+        <section class="full-data-section">
+            <h2>Complete Global Rankings</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Country</th>
+                            <th>Harassment</th>
+                            <th>Assault</th>
+                            <th>Night Safety</th>
+                            <th>Risk Index</th>
+                            <th>Safety Score</th>
+                            <th>Trend</th>
+                            <th>Category</th>
+                            <th>Travel Advice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for country in all_countries %}
+                        <tr>
+                            <td>{{ country['Rank'] }}</td>
+                            <td>{{ country['Country'] }}</td>
+                            <td>{{ country['Harassment_Index'] }}</td>
+                            <td>{{ country['Assault_Index'] }}</td>
+                            <td>{{ country['Night_Safety'] }}</td>
+                            <td>{{ country['Risk_Index'] }}</td>
+                            <td><strong>{{ country['Safety Score'] }}</strong></td>
+                            <td style="font-weight: 500; color: {{ country.Trend.color }};">
+                                {{ country.Trend.icon | safe }} {{ country.Trend.label }}
+                            </td>
+                            <td>
+                                <span
+                                    class="status-indicator {{ 'safe' if country['Category'] == 'Safe' else ('moderate' if country['Category'] == 'Moderate' else 'unsafe') }}">
+                                    {{ country['Category'] }}
+                                </span>
+                            </td>
+                            <td>
+                                <span
+                                    style="font-size: 0.85em; font-weight: 500; 
+                                    color: {{ 'green' if country['Safety Score'] >= 80 else ('orange' if country['Safety Score'] >= 50 else 'red') }};">
+                                    {{ country['Travel_Advice'] }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Women Travel Safety Index Project</p>
+    </footer>
+
+    {% if chart1_labels %}
+    <script>
+        // Chart 1: Safety Score (Green)
+        const ctxSafe = document.getElementById('chartSafe').getContext('2d');
+        new Chart(ctxSafe, {
+            type: 'bar',
+            data: {
+                labels: {{ chart1_labels | tojson | safe }},
+            datasets: [{
+                label: 'Safety Score (0-100)',
+                data: {{ chart1_data | tojson | safe }},
+            backgroundColor: 'rgba(46, 204, 113, 0.6)',
+            borderColor: 'rgba(46, 204, 113, 1)',
+            borderWidth: 1
+                }]
+            },
+            options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, max: 100 }
+            }
+        }
+        });
+
+        // Chart 2: Crime Index (Red)
+        const ctxUnsafe = document.getElementById('chartUnsafe').getContext('2d');
+        new Chart(ctxUnsafe, {
+            type: 'bar',
+            data: {
+                labels: {{ chart2_labels | tojson | safe }},
+            datasets: [{
+                label: 'Crime Index',
+                data: {{ chart2_data | tojson | safe }},
+            backgroundColor: 'rgba(231, 76, 60, 0.6)',
+            borderColor: 'rgba(231, 76, 60, 1)',
+            borderWidth: 1
+                }]
+            },
+            options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, max: 100 }
+            }
+        }
+        });
+    </script>
+    {% endif %}
+
+</body>
+
+</html>

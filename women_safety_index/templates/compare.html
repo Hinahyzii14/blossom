@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Countries - Women Travel Safety Index</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1>Country Comparison</h1>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('compare') }}" class="active">Compare</a>
+                <a href="{{ url_for('seasonal') }}">Seasonal</a>
+                <a href="{{ url_for('tourist_places') }}">Tourist Places</a>
+                <a href="{{ url_for('tips') }}">Safety Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+
+        <section class="comparison-form-section">
+            <form method="POST" class="compare-form">
+                <div class="form-group">
+                    <label for="country_a">Select Country A</label>
+                    <select name="country_a" id="country_a" required>
+                        <option value="" disabled selected>Choose a country...</option>
+                        {% for country in countries %}
+                        <option value="{{ country }}" {% if comparison and comparison.A.Country==country %}selected{%
+                            endif %}>{{ country }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="vs-badge">VS</div>
+
+                <div class="form-group">
+                    <label for="country_b">Select Country B</label>
+                    <select name="country_b" id="country_b" required>
+                        <option value="" disabled selected>Choose a country...</option>
+                        {% for country in countries %}
+                        <option value="{{ country }}" {% if comparison and comparison.B.Country==country %}selected{%
+                            endif %}>{{ country }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-compare">Compare Now</button>
+            </form>
+        </section>
+
+        {% if comparison %}
+        <section class="comparison-results">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th class="feature-col">Feature</th>
+                        <th class="country-col">{{ comparison.A.Country }}</th>
+                        <th class="country-col">{{ comparison.B.Country }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Global Rank</strong></td>
+                        <td>#{{ comparison.A.Rank }}</td>
+                        <td>#{{ comparison.B.Rank }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Safety Score</strong></td>
+                        <td class="score-cell">
+                            <span
+                                class="score-badge {{ 'safe' if comparison.A['Category'] == 'Safe' else ('unsafe' if comparison.A['Category'] == 'High Risk' else 'moderate') }}">
+                                {{ comparison.A['Safety Score'] }}
+                            </span>
+                        </td>
+                        <td class="score-cell">
+                            <span
+                                class="score-badge {{ 'safe' if comparison.B['Category'] == 'Safe' else ('unsafe' if comparison.B['Category'] == 'High Risk' else 'moderate') }}">
+                                {{ comparison.B['Safety Score'] }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Risk Level</td>
+                        <td>{{ comparison.A.Category }}</td>
+                        <td>{{ comparison.B.Category }}</td>
+                    </tr>
+                    <tr>
+                        <td>Harassment Index</td>
+                        <td>{{ comparison.A.Harassment_Index }}</td>
+                        <td>{{ comparison.B.Harassment_Index }}</td>
+                    </tr>
+                    <tr>
+                        <td>Assault Index</td>
+                        <td>{{ comparison.A.Assault_Index }}</td>
+                        <td>{{ comparison.B.Assault_Index }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        {% endif %}
+
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Women Travel Safety Index Project</p>
+    </footer>
+
+</body>
+
+</html>

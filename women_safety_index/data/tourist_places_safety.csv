@@ -1,0 +1,20 @@
+Country,Place,Crime_Index,Harassment_Index,Assault_Index,Night_Safety
+India,Goa,40,35,30,25
+India,Delhi,65,70,60,55
+India,Jaipur,45,40,35,30
+Japan,Tokyo,20,15,10,10
+Japan,Kyoto,18,12,10,8
+Brazil,Rio de Janeiro,75,80,70,65
+Norway,Oslo,15,10,8,6
+United Kingdom,London,45,40,35,30
+United Kingdom,Edinburgh,30,25,20,15
+United States,New York City,50,45,40,35
+United States,Las Vegas,55,50,45,40
+France,Paris,55,50,45,40
+France,Nice,40,35,30,25
+Australia,Sydney,25,20,15,10
+Australia,Melbourne,22,18,12,8
+Spain,Barcelona,30,35,25,20
+Spain,Madrid,28,30,22,18
+Egypt,Cairo,70,75,60,55
+Egypt,Sharm El Sheikh,40,45,30,25
